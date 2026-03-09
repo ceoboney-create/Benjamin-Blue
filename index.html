@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Access | Sovereign Infrastructure Audit</title>
+    <style>
+        /* FREE GAME GUYS BRAND COLORS 
+           Benjamin Blue: #B1C9D9
+           Money Green: #77AA77
+           Pink 50: #EBBCB4
+        */
+        :root {
+            --bg-color: #0f172a; /* Dark Navy/Industrial */
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #B1C9D9; /* Benjamin Blue */
+            --accent-green: #77AA77;   /* Money Green */
+            --accent-pink: #EBBCB4;    /* Pink 50 */
+            --border: #334155;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at 2px 2px, #334155 1px, transparent 0);
+            background-size: 40px 40px; /* Subtle Industrial Grid */
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 550px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        /* HEADLINE SECTION */
+        h1 {
+            color: var(--text-secondary); /* Benjamin Blue */
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .subheadline {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* BULLET POINTS */
+        .features {
+            text-align: left;
+            margin-bottom: 2rem;
+            list-style: none;
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent-pink);
+        }
+
+        .features li {
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+
+        /* FORM STYLING */
+        #capture-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input[type="email"] {
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: #0f172a;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="email"]:focus {
+            border-color: var(--text-secondary);
+        }
+
+        .cta-button {
+            background-color: var(--accent-green); /* Money Green */
+            color: #0f172a;
+            padding: 16px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(119, 170, 119, 0.4);
+        }
+
+        /* TRUST SIGNALS */
+        .trust {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        /* HIDDEN CONTENT SECTION */
+        #success-content {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .download-box {
+            background: rgba(119, 170, 119, 0.1);
+            border: 2px dashed var(--accent-green);
+            padding: 30px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .download-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: var(--accent-green);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 480px) {
+            .container { padding: 25px; }
+            h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="main-container">
+        <div id="form-state">
+            <h1>SYSTEM ACCESS: [REPORTS TITLE]</h1>
+            <p class="subheadline">Initialize your deployment. Enter your email to unlock the declassified blueprints.</p>
+            
+            <ul class="features">
+                <li><strong>Reveal</strong> the 85% hidden "Guru Tax" maintenance fees.</li>
+                <li><strong>Map</strong> your 14-day transition to $0/mo infrastructure.</li>
+                <li><strong>Deploy</strong> sovereign assets that you own, not rent.</li>
+                <li><strong>Scale</strong> without success penalties or seat limits.</li>
+            </ul>
+
+            <form id="capture-form">
+                <input type="email" id="user-email" placeholder="Enter your best email..." required>
+                <button type="submit" class="cta-button">[ AUTHENTICATE & DOWNLOAD _ ]</button>
+            </form>
+
+            <p class="trust">
+                🔒 We respect your sovereignty. Unsubscribe anytime.
+            </p>
+        </div>
+
+        <div id="success-content">
+            <h1 style="color: var(--accent-green);">ACCESS GRANTED</h1>
+            <p>Your authentication was successful. The 2026 Sovereign Audit is ready for extraction.</p>
+            
+            <div class="download-box">
+                <p>Click below to initialize your download:</p>
+                <a href="https://payhip.com/b/WeMua" class="download-link">⬇ DOWNLOAD THE AUDIT (.PDF)</a>
+            </div>
+            
+            <p style="margin-top: 20px; font-size: 0.9rem;">
+                <em>Note: Redirecting to the 14-Day Blitz Roadmap in 5 seconds...</em>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById('capture-form');
+        const formState = document.getElementById('form-state');
+        const successContent = document.getElementById('success-content');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('user-email').value;
+
+            if(validateEmail(email)) {
+                // LOG TO CONSOLE (Demo Mode)
+                console.log("Lead Captured:", email);
+                
+                // OPTIONAL: Store in LocalStorage
+                localStorage.setItem('fgg_lead', email);
+
+                /* INTEGRATION POINT:
+                   To connect to a real service (Mailchimp/ConvertKit), 
+                   you would typically use a fetch() request to your 
+                   API endpoint right here.
+                */
+
+                // Toggle visibility
+                formState.style.display = 'none';
+                successContent.style.display = 'block';
+
+                // Redirect to the Roadmap after 5 seconds to keep the funnel moving
+                setTimeout(() => {
+                    window.location.href = "https://llclick.com/nzgjybng/";
+                }, 6000);
+
+            } else {
+                alert("Please enter a valid system email.");
+            }
+        });
+
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+    </script>
+</body>
+</html>
